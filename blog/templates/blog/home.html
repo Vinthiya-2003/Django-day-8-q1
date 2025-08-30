@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Home - Blogsite{% endblock %}
+{% block content %}
+  <h1 class="mb-3">Latest Posts</h1>
+  {% for post in latest_posts %}
+    <div class="mb-4">
+      <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+      <small class="text-muted">by {{ post.author }} on {{ post.created_at|date:"M d, Y H:i" }}</small>
+      <p class="mt-2">{{ post.content|truncatechars:180 }}</p>
+    </div>
+  {% empty %}
+    <p>No posts yet.</p>
+  {% endfor %}
+  <a class="btn btn-outline-secondary" href="{% url 'post-list' %}">View all posts</a>
+{% endblock %}
